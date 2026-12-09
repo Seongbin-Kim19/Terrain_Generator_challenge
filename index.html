@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <script id="vertex-shader" type="x-shader/x-vertex">
+            attribute vec4 vPosition;
+            uniform mat4 modelViewMatrix;
+            uniform mat4 projectionMatrix;
+
+            varying float vHeight;
+
+            void main(){
+                vHeight = vPosition.y;
+                gl_Position = projectionMatrix * modelViewMatrix * vPosition;
+            }
+        </script>
+        <script id="fragment-shader" type="x-shader/x-fragment">
+            precision mediump float;
+            varying float vHeight;
+           
+
+            void main(){
+                float h = clamp(vHeight + 0.4, 0.0, 1.0);
+                gl_FragColor = vec4(h * 0.4, h * 0.8 + 0.1, h * 0.3, 1.0);
+            }
+        </script>
+    </head>
+    <body>
+        <canvas id="gl-canvas" width="512" height="512"></canvas>
+        <p> </p>
+        <button id="Button0">off posRotate</button>
+        <button id="Button1">off lightRotate</button>
+        <p> </p>
+        <button id="Button2">x posRotate</button>
+        <button id="Button3">y posRotate</button>
+        <button id="Button4">z posRotate</button>
+        <p> </p>
+        <button id="Button5">x lightRotate</button>
+        <button id="Button6">y lightRotate</button>
+        <button id="Button7">z lightRotate</button>
+        <p></p>
+        <script type="text/javascript" src="initShaders.js"></script>
+        <script type="text/javascript" src="MV.js"></script>
+        <script type="text/javascript" src="webgl-utils.js"></script>
+        <script type="text/javascript" src="Terrain_Generator.js"></script>
+        
+    </body>
+</html>
